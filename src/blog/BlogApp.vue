@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
+  checkAdminSession,
   checkApiHealth,
   createBlogPost,
   deleteBlogPostApi,
   fetchBlogPosts,
   getStoredAdminToken,
-  setStoredAdminToken,
+  loginAdmin,
+  logoutAdmin,
   uploadImageFile,
 } from '../lib/api'
 import { COPYRIGHT_TEXT, MOOD_OPTIONS, type BlogPost, type IceCreamMood } from '../lib/types'
@@ -37,7 +39,11 @@ const defaultPosts: BlogPost[] = [
 const posts = ref<BlogPost[]>([])
 const apiOnline = ref(false)
 const authRequired = ref(false)
-const adminToken = ref('')
+const isAdminLoggedIn = ref(false)
+const currentAdminUser = ref('')
+const loginUsername = ref('')
+const loginPassword = ref('')
+const loginLoading = ref(false)
 const loading = ref(true)
 const submitting = ref(false)
 
@@ -103,9 +109,21 @@ async function loadPosts() {
   loading.value = false
 }
 
-onMounted(() => {
-  adminToken.value = getStoredAdminToken()
-  void loadPosts()
+async function verifyAdminSession() {
+  const token = getStoredAdminToken()
+  if (!token || !apiOnline.value) {
+    isAdminLoggedIn.value = false
+    currentAdminUser.value = ''
+    return
+  }
+  const session = await checkAdminSession(token)
+  isAdminLoggedIn.value = session.authenticated
+  currentAdminUser.value = session.authenticated ? session.username || 'admin' : ''
+}
+
+onMounted(async () => {
+  await loadPosts()
+  await verifyAdminSession()
 })
 
 onUnmounted(() => {
@@ -170,8 +188,33 @@ function fileToDataUrl(file: File): Promise<string> {
   })
 }
 
-function persistAdminToken() {
-  setStoredAdminToken(adminToken.value)
+async function handleAdminLogin() {
+  errorMessage.value = ''
+  const user = loginUsername.value.trim()
+  const pass = loginPassword.value
+  if (!user || !pass) {
+    errorMessage.value = 'Username dan password admin wajib diisi.'
+    return
+  }
+  loginLoading.value = true
+  try {
+    const result = await loginAdmin(user, pass)
+    isAdminLoggedIn.value = true
+    currentAdminUser.value = result.username
+    loginPassword.value = ''
+    showFeedback(`Berhasil login sebagai ${result.username}!`)
+  } catch (err) {
+    errorMessage.value = err instanceof Error ? err.message : 'Gagal login admin.'
+  } finally {
+    loginLoading.value = false
+  }
+}
+
+async function handleAdminLogout() {
+  await logoutAdmin()
+  isAdminLoggedIn.value = false
+  currentAdminUser.value = ''
+  showFeedback('Berhasil logout dari akun admin.')
 }
 
 async function publishPost() {
@@ -188,28 +231,29 @@ async function publishPost() {
     return
   }
 
+  if (apiOnline.value && authRequired.value && !isAdminLoggedIn.value) {
+    errorMessage.value = 'Silakan login admin dulu untuk menerbitkan blog ke server.'
+    return
+  }
+
   submitting.value = true
-  persistAdminToken()
 
   try {
     let imageUrl: string | undefined
 
     if (apiOnline.value) {
       if (selectedFile.value) {
-        const uploaded = await uploadImageFile(selectedFile.value, adminToken.value)
+        const uploaded = await uploadImageFile(selectedFile.value)
         imageUrl = uploaded.url
       }
 
-      const created = await createBlogPost(
-        {
-          title: cleanTitle,
-          author: resolvedAuthor.value,
-          mood: mood.value,
-          content: cleanContent,
-          imageUrl,
-        },
-        adminToken.value,
-      )
+      const created = await createBlogPost({
+        title: cleanTitle,
+        author: resolvedAuthor.value,
+        mood: mood.value,
+        content: cleanContent,
+        imageUrl,
+      })
       posts.value.unshift(created)
       saveLocalPosts(posts.value)
       showFeedback('Postingan berhasil dipublikasikan ke server VPS!')
@@ -237,7 +281,14 @@ async function publishPost() {
     if (authorChoice.value === 'Custom') customAuthor.value = ''
     clearSelectedFile()
   } catch (err) {
-    errorMessage.value = err instanceof Error ? err.message : 'Gagal menerbitkan postingan.'
+    const message = err instanceof Error ? err.message : 'Gagal menerbitkan postingan.'
+    if (message.toLowerCase().includes('sesi login') || message.toLowerCase().includes('unauthorized')) {
+      isAdminLoggedIn.value = false
+      currentAdminUser.value = ''
+      errorMessage.value = 'Sesi login berakhir. Silakan login admin kembali.'
+    } else {
+      errorMessage.value = message
+    }
   } finally {
     submitting.value = false
   }
@@ -245,13 +296,23 @@ async function publishPost() {
 
 async function deletePost(id: string) {
   errorMessage.value = ''
-  persistAdminToken()
 
   if (apiOnline.value && !id.startsWith('local-')) {
+    if (authRequired.value && !isAdminLoggedIn.value) {
+      errorMessage.value = 'Silakan login admin dulu untuk menghapus postingan.'
+      return
+    }
     try {
-      await deleteBlogPostApi(id, adminToken.value)
+      await deleteBlogPostApi(id)
     } catch (err) {
-      errorMessage.value = err instanceof Error ? err.message : 'Gagal menghapus postingan dari server.'
+      const message = err instanceof Error ? err.message : 'Gagal menghapus postingan dari server.'
+      if (message.toLowerCase().includes('sesi login') || message.toLowerCase().includes('unauthorized')) {
+        isAdminLoggedIn.value = false
+        currentAdminUser.value = ''
+        errorMessage.value = 'Sesi login berakhir. Silakan login admin kembali.'
+      } else {
+        errorMessage.value = message
+      }
       return
     }
   }
@@ -464,19 +525,50 @@ function formatDate(iso: string): string {
               />
             </div>
 
-            <!-- Optional Admin Token if VPS requires it -->
-            <div v-if="authRequired" class="rounded-xl border border-[#ecd29b] bg-[#fff8e6] p-3">
-              <label for="admin-token-blog" class="mb-1 block text-xs font-bold text-[#8a5628]">
-                Admin Token VPS (wajib untuk publish/hapus)
-              </label>
-              <input
-                id="admin-token-blog"
-                v-model="adminToken"
-                type="password"
-                placeholder="Masukkan AVIHAM_ADMIN_TOKEN"
-                class="w-full rounded-lg border border-[#e2c288] bg-white px-3 py-1.5 text-xs text-[#5c403e] focus:outline-none"
-                @blur="persistAdminToken"
-              />
+            <!-- Admin Login Session (replaces legacy AVIHAM_ADMIN_TOKEN prompt) -->
+            <div v-if="apiOnline && authRequired" class="rounded-xl border border-[#ecd29b] bg-[#fff8e6] p-3">
+              <div v-if="isAdminLoggedIn" class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#2f5e48]">
+                  Login admin aktif: {{ currentAdminUser || 'admin' }}
+                </span>
+                <button
+                  type="button"
+                  class="rounded-full border border-[#e3c3ba] bg-white px-3 py-1 text-xs font-bold text-[#7a5b58] transition hover:bg-[#ffeef3] hover:text-[#9c3f63]"
+                  @click="handleAdminLogout"
+                >
+                  Logout
+                </button>
+              </div>
+              <div v-else class="space-y-2">
+                <p class="text-xs font-bold text-[#8a5628]">
+                  Login Admin (diperlukan untuk publish / hapus postingan)
+                </p>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  <input
+                    v-model="loginUsername"
+                    type="text"
+                    autocomplete="username"
+                    placeholder="Username (admin)"
+                    class="w-full rounded-lg border border-[#e2c288] bg-white px-3 py-1.5 text-base text-[#5c403e] focus:outline-none sm:text-xs"
+                  />
+                  <input
+                    v-model="loginPassword"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Password"
+                    class="w-full rounded-lg border border-[#e2c288] bg-white px-3 py-1.5 text-base text-[#5c403e] focus:outline-none sm:text-xs"
+                    @keyup.enter.prevent="handleAdminLogin"
+                  />
+                </div>
+                <button
+                  type="button"
+                  :disabled="loginLoading"
+                  class="rounded-full border border-[#d9b06c] bg-[#fff0c7] px-4 py-1.5 text-xs font-extrabold text-[#7d5019] transition hover:bg-[#ffe5a3] disabled:opacity-60"
+                  @click="handleAdminLogin"
+                >
+                  {{ loginLoading ? 'Memeriksa...' : 'Login Admin' }}
+                </button>
+              </div>
             </div>
 
             <p v-if="errorMessage" class="rounded-lg bg-[#ffe6ec] px-3 py-2 text-xs font-bold text-[#a13457]">

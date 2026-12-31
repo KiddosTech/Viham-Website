@@ -232,8 +232,8 @@ async function submitUpload() {
     notifyError('Judul wajib diisi.')
     return
   }
-  if (!uploadFile.value) {
-    notifyError('Pilih file gambar terlebih dahulu.')
+  if (uploadTarget.value === 'gallery' && !uploadFile.value) {
+    notifyError('Pilih file gambar terlebih dahulu untuk Gallery.')
     return
   }
   if (!serverOnline.value) {
@@ -244,14 +244,18 @@ async function submitUpload() {
   uploading.value = true
 
   try {
-    const uploaded = await uploadImageFile(uploadFile.value)
+    let imageUrl: string | undefined
+    if (uploadFile.value) {
+      const uploaded = await uploadImageFile(uploadFile.value)
+      imageUrl = uploaded.url
+    }
 
     if (uploadTarget.value === 'gallery') {
       const item = await createGalleryItem({
         title: cleanTitle,
         maker: resolvedMaker.value,
         description: uploadCaption.value.trim() || cleanTitle,
-        imageUrl: uploaded.url,
+        imageUrl: imageUrl!,
       })
       galleryItems.value.unshift(item)
       notify('Gambar berhasil diunggah dan ditambahkan ke Gallery publik!')
@@ -261,10 +265,10 @@ async function submitUpload() {
         author: resolvedMaker.value,
         mood: uploadMood.value,
         content: uploadBlogContent.value.trim() || uploadCaption.value.trim() || cleanTitle,
-        imageUrl: uploaded.url,
+        imageUrl,
       })
       blogPosts.value.unshift(post)
-      notify('Gambar & postingan berhasil diterbitkan ke Blog publik!')
+      notify(imageUrl ? 'Gambar & postingan berhasil diterbitkan ke Blog publik!' : 'Postingan blog berhasil diterbitkan!')
     }
 
     uploadTitle.value = ''
@@ -723,13 +727,22 @@ function formatDate(iso: string): string {
               :disabled="uploading"
               class="rounded-full border-2 border-[#d97c9f] bg-[#ffdbe7] px-6 py-3 text-sm font-extrabold text-[#5c3642] shadow-[3px_4px_0_rgba(185,78,118,0.28)] transition hover:-translate-y-0.5 hover:bg-[#ffcce0] disabled:opacity-60"
             >
-              {{ uploading ? 'Mengunggah ke VPS...' : `Upload ke ${uploadTarget === 'gallery' ? 'Gallery' : 'Blog'} Publik` }}
+              {{
+                uploading
+                  ? 'Menyimpan ke VPS...'
+                  : uploadTarget === 'gallery'
+                    ? 'Upload ke Gallery Publik'
+                    : 'Terbitkan ke Blog Publik'
+              }}
             </button>
           </div>
 
           <div class="lg:col-span-5">
             <label class="mb-1.5 block text-sm font-bold text-[#5c403e]">
-              File Gambar <span class="font-normal text-[#8e6e6b]">(maks 8 MB)</span>
+              File Gambar
+              <span class="font-normal text-[#8e6e6b]">
+                ({{ uploadTarget === 'blog' ? 'opsional, maks 8 MB' : 'wajib, maks 8 MB' }})
+              </span>
             </label>
             <input
               ref="fileInputRef"
