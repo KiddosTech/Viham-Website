@@ -63,7 +63,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <div class="mx-auto w-[min(1200px,92vw)]">
+  <div class="mx-auto w-full max-w-[1200px] px-3 sm:px-6">
     <!-- Closed Journal Cover -->
     <div v-if="!journalOpen" class="journal-cover-stage rounded-xl">
       <picture class="block w-full">
@@ -77,11 +77,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
       <button
         type="button"
-        class="group absolute left-[28%] top-[18%] h-[64%] w-[44%] cursor-pointer border-0 bg-transparent md:left-[37%] md:top-[22%] md:h-[56%] md:w-[26%]"
+        class="group absolute left-[20%] top-[16%] h-[68%] w-[60%] cursor-pointer border-0 bg-transparent md:left-[37%] md:top-[22%] md:h-[56%] md:w-[26%]"
         @click="emit('open')"
       >
         <span
-          class="font-hand absolute bottom-2 left-1/2 -translate-x-1/2 -rotate-2 whitespace-nowrap rounded-lg border-2 border-[#92736d] bg-[#fff1b8] px-4 py-1.5 text-lg text-[#5c403e] shadow-[3px_4px_0_#c9958b] transition duration-200 group-hover:-translate-y-1 group-hover:rotate-2 sm:text-2xl"
+          class="font-hand absolute bottom-2 left-1/2 -translate-x-1/2 -rotate-2 whitespace-nowrap rounded-lg border-2 border-[#92736d] bg-[#fff1b8] px-3 py-1 text-base text-[#5c403e] shadow-[3px_4px_0_#c9958b] transition duration-200 group-hover:-translate-y-1 group-hover:rotate-2 sm:px-4 sm:py-1.5 sm:text-2xl"
         >
           open our journal
         </span>
@@ -137,7 +137,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <button
           v-if="page > 1"
           type="button"
-          class="absolute left-[63%] top-[21%] z-20 h-[20%] w-[29%] cursor-pointer rounded-2xl border-2 border-transparent bg-transparent transition hover:border-dashed hover:border-[#d97c9f] md:left-[66%] md:top-[18%] md:h-[28%] md:w-[25%]"
+          class="absolute left-[63%] top-[21%] z-20 h-[20%] min-h-[44px] w-[29%] cursor-pointer rounded-2xl border-2 border-dashed border-[#d97c9f]/50 bg-transparent transition hover:border-[#d97c9f] md:left-[66%] md:top-[18%] md:h-[28%] md:w-[25%] md:border-transparent"
           :aria-label="noteOpen ? 'Close the little letter' : 'Open the little letter'"
           :title="noteOpen ? 'Klik untuk menutup surat' : 'Klik untuk membuka surat'"
           @click.stop="emit('toggleNote')"
@@ -162,11 +162,11 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       </div>
 
       <!-- MOBILE ONLY: Left & Right arrow buttons using Arrow right.png (and flipped left) -->
-      <div class="mt-4 flex flex-col items-center gap-2 md:hidden">
-        <div class="flex items-center justify-center gap-4">
+      <div class="mt-4 flex flex-col items-center gap-2.5 md:hidden">
+        <div class="flex w-full max-w-[340px] items-center justify-between gap-2 px-1">
           <button
             type="button"
-            class="w-[82px] cursor-pointer border-0 bg-transparent p-1 transition active:scale-95"
+            class="w-16 shrink-0 cursor-pointer border-0 bg-transparent p-1 transition active:scale-95 sm:w-[76px]"
             aria-label="Halaman sebelumnya"
             @click="emit('turn', -1)"
           >
@@ -177,14 +177,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
             />
           </button>
 
-          <div class="min-w-[116px] text-center">
-            <span class="font-hand block text-lg leading-tight text-[#6b4c49]">{{ mobilePageLabel }}</span>
+          <div class="min-w-0 flex-1 text-center">
+            <span class="font-hand block truncate text-base leading-tight text-[#6b4c49] sm:text-lg">{{ mobilePageLabel }}</span>
             <span class="block text-[11px] font-bold tracking-widest text-[#a6837e]">{{ page + 1 }} / 4</span>
           </div>
 
           <button
             type="button"
-            class="w-[82px] cursor-pointer border-0 bg-transparent p-1 transition active:scale-95"
+            class="w-16 shrink-0 cursor-pointer border-0 bg-transparent p-1 transition active:scale-95 sm:w-[76px]"
             aria-label="Halaman berikutnya"
             @click="emit('turn', 1)"
           >

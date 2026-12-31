@@ -29,11 +29,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 20px;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: clip;
   background-color: var(--cream);
   color: var(--cocoa);
 }
@@ -83,12 +86,19 @@ img {
 
 .scrapbook-tape {
   position: absolute;
-  height: 22px;
-  width: 82px;
+  height: 20px;
+  width: 68px;
   background: rgba(255, 224, 178, 0.78);
   border: 1px dashed rgba(181, 130, 82, 0.45);
   box-shadow: 0 2px 4px rgba(102, 66, 52, 0.08);
   pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .scrapbook-tape {
+    height: 22px;
+    width: 82px;
+  }
 }
 
 /* Gallery & Journal */
@@ -138,12 +148,14 @@ img {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.artwork-card:nth-child(3n + 2) {
-  transform: rotate(1deg);
-}
+@media (min-width: 640px) {
+  .artwork-card:nth-child(3n + 2) {
+    transform: rotate(1deg);
+  }
 
-.artwork-card:nth-child(3n) {
-  transform: rotate(-1deg);
+  .artwork-card:nth-child(3n) {
+    transform: rotate(-1deg);
+  }
 }
 
 .artwork-card:hover,
@@ -156,17 +168,24 @@ img {
 
 /* Footer */
 .footer {
-  padding: 28px 5.5vw 22px;
+  padding: 28px 16px 22px;
   background: #5c403e;
   color: #fff8f3;
   text-align: center;
+  overflow-x: clip;
+}
+
+@media (min-width: 640px) {
+  .footer {
+    padding: 28px 5.5vw 22px;
+  }
 }
 
 .footer-name {
   display: inline-block;
-  font-size: clamp(72px, 16vw, 210px);
-  line-height: 0.8;
-  letter-spacing: -0.1em;
+  font-size: clamp(54px, 16vw, 210px);
+  line-height: 0.82;
+  letter-spacing: -0.09em;
   font-weight: 800;
 }
 
@@ -182,19 +201,27 @@ img {
 .footer > p {
   margin: 10px 0 20px;
   font-family: 'Gochi Hand', cursive;
-  font-size: 19px;
+  font-size: 18px;
   color: #f9d8e0;
 }
 
 .footer-meta {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
   border-top: 1px solid rgba(255, 248, 243, 0.24);
   padding-top: 14px;
   font-size: 12px;
+}
+
+@media (min-width: 640px) {
+  .footer-meta {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 }
 
 .tech-icons {
@@ -216,7 +243,7 @@ img {
   z-index: 50;
   display: grid;
   place-items: center;
-  padding: 22px;
+  padding: 16px;
   background: rgba(41, 30, 30, 0.88);
   backdrop-filter: blur(4px);
 }
@@ -224,22 +251,24 @@ img {
 .art-close {
   z-index: 1;
   position: fixed;
-  top: 15px;
-  right: 21px;
+  top: 10px;
+  right: 12px;
   width: 44px;
   height: 44px;
   border: 0;
-  background: transparent;
+  border-radius: 9999px;
+  background: rgba(41, 30, 30, 0.55);
   color: #fff;
-  font-size: 40px;
+  font-size: 32px;
   line-height: 1;
 }
 
 .art-lightbox {
-  max-width: min(780px, 88vw);
-  max-height: 88vh;
+  width: fit-content;
+  max-width: min(780px, 94vw);
+  max-height: 88dvh;
   margin: 0;
-  padding: 12px 12px 0;
+  padding: 10px 10px 0;
   background: #fffaf4;
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
 }
@@ -249,7 +278,7 @@ img {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: calc(88vh - 70px);
+  max-height: calc(88dvh - 76px);
   object-fit: contain;
   margin: 0 auto;
   background: #fff0ee;
@@ -257,8 +286,11 @@ img {
 
 .art-lightbox figcaption {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  padding: 12px 4px;
+  gap: 8px;
+  padding: 10px 4px 12px;
   font-size: 13px;
 }
 

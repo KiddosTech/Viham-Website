@@ -8,29 +8,29 @@ import SocialLinks from '../components/SocialLinks.vue'
   <div class="paper-grid flex min-h-screen flex-col">
     <!-- Header Navigation -->
     <header class="sticky top-0 z-20 border-b border-[#ecd0c8] bg-[#fffaf5]/95 backdrop-blur-sm">
-      <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
         <RouterLink
           :to="{ name: 'home' }"
-          class="inline-flex items-center gap-1.5 rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-3.5 py-1.5 font-hand text-base text-[#6a4c49] transition hover:-translate-y-0.5 hover:border-[#e68fb0]"
+          class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-3 py-1.5 font-hand text-sm text-[#6a4c49] transition hover:-translate-y-0.5 hover:border-[#e68fb0] sm:gap-1.5 sm:px-3.5 sm:text-base"
         >
           <span class="text-[#d27694]" aria-hidden="true">←</span>
-          Back Home
+          <span class="hidden sm:inline">Back </span>Home
         </RouterLink>
 
-        <RouterLink :to="{ name: 'home' }" class="text-xl font-extrabold tracking-tight text-[#5c403e]">
+        <RouterLink :to="{ name: 'home' }" class="text-lg font-extrabold tracking-tight text-[#5c403e] sm:text-xl">
           viham <span class="text-sm text-[#e07099]" aria-hidden="true">♥</span>
         </RouterLink>
 
-        <nav class="flex items-center gap-2" aria-label="Page navigation">
+        <nav class="flex items-center gap-1.5 sm:gap-2" aria-label="Page navigation">
           <RouterLink
             :to="{ name: 'gallery' }"
-            class="rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-3 py-1.5 text-xs font-bold text-[#684b49] transition hover:bg-[#ffeef3] sm:text-sm"
+            class="rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-2.5 py-1.5 text-xs font-bold text-[#684b49] transition hover:bg-[#ffeef3] sm:px-3 sm:text-sm"
           >
             Gallery
           </RouterLink>
           <a
             href="/blog.html"
-            class="rounded-full border border-[#8ec4a8] bg-[#e6f6ed] px-3 py-1.5 text-xs font-bold text-[#2f5e48] transition hover:bg-[#d5eedf] sm:text-sm"
+            class="rounded-full border border-[#8ec4a8] bg-[#e6f6ed] px-2.5 py-1.5 text-xs font-bold text-[#2f5e48] transition hover:bg-[#d5eedf] sm:px-3 sm:text-sm"
           >
             Blog
           </a>
@@ -38,14 +38,14 @@ import SocialLinks from '../components/SocialLinks.vue'
       </div>
     </header>
 
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 pb-14 pt-8 sm:px-6 sm:pb-16 sm:pt-14">
       <!-- Intro Hero -->
       <section class="text-center">
-        <p class="font-hand text-xl text-[#b94e76]">behind the scrapbook</p>
-        <h1 class="mt-1 text-4xl font-extrabold tracking-tight text-[#5c403e] sm:text-5xl lg:text-6xl">
+        <p class="font-hand text-lg text-[#b94e76] sm:text-xl">behind the scrapbook</p>
+        <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-[#5c403e] sm:text-5xl lg:text-6xl">
           More About Us
         </h1>
-        <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#715350] sm:text-base">
+        <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#715350] sm:mt-4 sm:text-base">
           Cerita kecil tentang kolaborasi manis antara desain tangan Vicha dan kode dari Ilham—dua
           sahabat SMP di Indonesia yang suka bikin proyek seru bareng bertema ice cream &amp; jurnal
           scrapbook.
@@ -53,7 +53,7 @@ import SocialLinks from '../components/SocialLinks.vue'
       </section>
 
       <!-- Main Story Scrapbook Card -->
-      <section class="scrapbook-card mx-auto mt-10 max-w-3xl rounded-3xl p-7 sm:p-10">
+      <section class="scrapbook-card mx-auto mt-8 max-w-3xl rounded-3xl p-5 sm:mt-10 sm:p-10">
         <span class="scrapbook-tape -top-3 left-8 -rotate-3" aria-hidden="true"></span>
         <span class="scrapbook-tape -top-3 right-8 rotate-3" aria-hidden="true"></span>
 

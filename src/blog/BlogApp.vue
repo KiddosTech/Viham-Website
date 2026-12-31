@@ -298,29 +298,29 @@ function formatDate(iso: string): string {
   <div class="paper-grid flex min-h-screen flex-col">
     <!-- Top Header -->
     <header class="sticky top-0 z-20 border-b border-[#ecd0c8] bg-[#fffaf5]/95 backdrop-blur-sm">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
         <a
           href="/"
-          class="inline-flex items-center gap-1.5 rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-3.5 py-1.5 font-hand text-base text-[#6a4c49] transition hover:-translate-y-0.5 hover:border-[#e68fb0]"
+          class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-3 py-1.5 font-hand text-sm text-[#6a4c49] transition hover:-translate-y-0.5 hover:border-[#e68fb0] sm:gap-1.5 sm:px-3.5 sm:text-base"
         >
           <span class="text-[#d27694]" aria-hidden="true">←</span>
-          Homepage
+          <span class="hidden sm:inline">Home</span><span class="sm:hidden">Back</span>
         </a>
 
-        <a href="/" class="text-xl font-extrabold tracking-tight text-[#5c403e]">
-          aviham <span class="font-hand text-lg font-normal text-[#b94e76]">blog</span>
+        <a href="/" class="text-lg font-extrabold tracking-tight text-[#5c403e] sm:text-xl">
+          aviham <span class="font-hand text-base font-normal text-[#b94e76] sm:text-lg">blog</span>
         </a>
 
-        <nav class="flex items-center gap-2" aria-label="Blog navigation">
+        <nav class="flex items-center gap-1.5 sm:gap-2" aria-label="Blog navigation">
           <a
             href="/gallery"
-            class="rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-3 py-1.5 text-xs font-bold text-[#684b49] transition hover:bg-[#ffeef3] sm:text-sm"
+            class="rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-2.5 py-1.5 text-xs font-bold text-[#684b49] transition hover:bg-[#ffeef3] sm:px-3 sm:text-sm"
           >
             Gallery
           </a>
           <a
             href="/about"
-            class="rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-3 py-1.5 text-xs font-bold text-[#684b49] transition hover:bg-[#ffeef3] sm:text-sm"
+            class="rounded-full border border-[#e3c3ba] bg-[#fffdf8] px-2.5 py-1.5 text-xs font-bold text-[#684b49] transition hover:bg-[#ffeef3] sm:px-3 sm:text-sm"
           >
             About
           </a>
@@ -328,26 +328,26 @@ function formatDate(iso: string): string {
       </div>
     </header>
 
-    <main class="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-10 sm:px-6">
+    <main class="mx-auto w-full max-w-6xl flex-1 px-3 pb-14 pt-7 sm:px-6 sm:pb-16 sm:pt-10">
       <!-- Page Title -->
-      <section class="mb-9 text-center">
+      <section class="mb-7 text-center sm:mb-9">
         <div class="mb-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold"
           :class="apiOnline ? 'border-[#a7d4ba] bg-[#e3f3ea] text-[#2f5e48]' : 'border-[#ecd29b] bg-[#fff3d6] text-[#8a5628]'">
           <span class="h-2 w-2 rounded-full" :class="apiOnline ? 'bg-[#3b8c66]' : 'bg-[#c98b2c]'"></span>
           {{ apiOnline ? 'Terhubung ke Server VPS Publik' : 'Mode Offline Lokal (API belum aktif)' }}
         </div>
-        <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-[#5c403e] sm:text-5xl">
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-[#5c403e] sm:text-5xl">
           Ice Cream Blog Journal
         </h1>
-        <p class="mx-auto mt-3 max-w-2xl text-sm text-[#745653] sm:text-base">
+        <p class="mx-auto mt-2.5 max-w-2xl text-sm text-[#745653] sm:mt-3 sm:text-base">
           Tulis postingan baru lengkap dengan lampiran gambar. Semua artikel yang terbit melalui
           server VPS tampil secara publik agar bisa dilihat oleh semua pengunjung.
         </p>
       </section>
 
-      <div class="grid items-start gap-8 lg:grid-cols-12">
+      <div class="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
         <!-- Write Post Form -->
-        <section class="scrapbook-card rounded-3xl p-6 sm:p-7 lg:col-span-5" aria-labelledby="form-heading">
+        <section class="scrapbook-card rounded-3xl p-5 sm:p-7 lg:col-span-5" aria-labelledby="form-heading">
           <span class="scrapbook-tape -top-3 left-6 -rotate-3" aria-hidden="true"></span>
           <span class="scrapbook-tape -top-2.5 right-6 rotate-2" aria-hidden="true"></span>
 
@@ -370,7 +370,7 @@ function formatDate(iso: string): string {
                 type="text"
                 maxlength="140"
                 placeholder="Contoh: Sore ini makan es krim stroberi..."
-                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-sm text-[#5c403e] placeholder:text-[#b49692] focus:border-[#e68fb0] focus:outline-none"
+                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-base text-[#5c403e] placeholder:text-[#b49692] focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -399,7 +399,7 @@ function formatDate(iso: string): string {
                 type="text"
                 maxlength="60"
                 placeholder="Masukkan nama penulis"
-                class="mt-2.5 w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2 text-sm text-[#5c403e] placeholder:text-[#b49692] focus:border-[#e68fb0] focus:outline-none"
+                class="mt-2.5 w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2 text-base text-[#5c403e] placeholder:text-[#b49692] focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -411,7 +411,7 @@ function formatDate(iso: string): string {
               <select
                 id="blog-mood"
                 v-model="mood"
-                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-sm text-[#5c403e] focus:border-[#e68fb0] focus:outline-none"
+                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-base text-[#5c403e] focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               >
                 <option value="">Tanpa tag mood</option>
                 <option v-for="item in MOOD_OPTIONS" :key="item.label" :value="item.label">
@@ -460,7 +460,7 @@ function formatDate(iso: string): string {
                 v-model="content"
                 rows="5"
                 placeholder="Tulis ceritamu di sini..."
-                class="w-full resize-y rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-sm leading-relaxed text-[#5c403e] placeholder:text-[#b49692] focus:border-[#e68fb0] focus:outline-none"
+                class="w-full resize-y rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-base leading-relaxed text-[#5c403e] placeholder:text-[#b49692] focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -541,7 +541,7 @@ function formatDate(iso: string): string {
             <article
               v-for="post in posts"
               :key="post.id"
-              class="rounded-2xl border-2 border-[#ebd0c7] bg-[#fffdf9] p-5 shadow-[4px_5px_0_rgba(117,73,63,0.08)] sm:p-6"
+              class="rounded-2xl border-2 border-[#ebd0c7] bg-[#fffdf9] p-4 shadow-[4px_5px_0_rgba(117,73,63,0.08)] sm:p-6"
             >
               <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="min-w-0 flex-1">
@@ -560,7 +560,7 @@ function formatDate(iso: string): string {
                       {{ formatDate(post.createdAt) }}
                     </time>
                   </div>
-                  <h3 class="text-lg font-extrabold text-[#5c403e] sm:text-xl">
+                  <h3 class="break-words text-lg font-extrabold text-[#5c403e] sm:text-xl">
                     {{ post.title }}
                   </h3>
                 </div>
@@ -584,7 +584,7 @@ function formatDate(iso: string): string {
                 />
               </div>
 
-              <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#644846] sm:text-[15px]">
+              <p class="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-[#644846] sm:text-[15px]">
                 {{ post.content }}
               </p>
             </article>

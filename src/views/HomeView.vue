@@ -7,7 +7,7 @@ import SiteFooter from '../components/SiteFooter.vue'
   <div class="min-h-screen flex flex-col bg-[#fffaf5]">
     <main class="relative flex-1 isolate overflow-hidden">
       <!-- Responsive decorative background -->
-      <picture class="pointer-events-none fixed inset-0 -z-10 select-none md:absolute" aria-hidden="true">
+      <picture class="pointer-events-none absolute inset-0 -z-10 select-none" aria-hidden="true">
         <source media="(max-width: 767px)" srcset="/assets/home/background-mobile.png" />
         <img
           src="/assets/home/background-desktop.png"
@@ -17,31 +17,31 @@ import SiteFooter from '../components/SiteFooter.vue'
       </picture>
 
       <!-- Top compact navigation bar -->
-      <header class="relative z-10 mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-4 sm:px-6 lg:px-8">
+      <header class="relative z-10 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 pt-3 sm:gap-3 sm:px-6 sm:pt-4 lg:px-8">
         <RouterLink
           :to="{ name: 'home' }"
-          class="inline-flex items-center gap-1.5 rounded-full border-2 border-[#f0b2c8] bg-[#fffdf8]/95 px-4 py-1.5 text-lg font-extrabold tracking-tight text-[#5c403e] shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5"
+          class="inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-[#f0b2c8] bg-[#fffdf8]/95 px-3 py-1 text-base font-extrabold tracking-tight text-[#5c403e] shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 sm:gap-1.5 sm:px-4 sm:py-1.5 sm:text-lg"
         >
           viham
           <span class="text-sm text-[#e07099]" aria-hidden="true">♥</span>
         </RouterLink>
 
-        <nav class="flex items-center gap-2 sm:gap-2.5" aria-label="Main navigation">
+        <nav class="flex items-center gap-1.5 sm:gap-2.5" aria-label="Main navigation">
           <RouterLink
             :to="{ name: 'gallery' }"
-            class="rounded-full border border-[#e3c3ba] bg-[#fffdf8]/95 px-3.5 py-1.5 text-xs font-bold text-[#684b49] shadow-sm transition hover:-translate-y-0.5 hover:border-[#e68fb0] hover:bg-[#ffeef3] sm:text-sm"
+            class="rounded-full border border-[#e3c3ba] bg-[#fffdf8]/95 px-2.5 py-1.5 text-xs font-bold text-[#684b49] shadow-sm transition hover:-translate-y-0.5 hover:border-[#e68fb0] hover:bg-[#ffeef3] sm:px-3.5 sm:text-sm"
           >
             Gallery
           </RouterLink>
           <RouterLink
             :to="{ name: 'about' }"
-            class="hidden rounded-full border border-[#e3c3ba] bg-[#fffdf8]/95 px-3.5 py-1.5 text-xs font-bold text-[#684b49] shadow-sm transition hover:-translate-y-0.5 hover:border-[#e68fb0] hover:bg-[#ffeef3] sm:inline-flex sm:text-sm"
+            class="rounded-full border border-[#e3c3ba] bg-[#fffdf8]/95 px-2.5 py-1.5 text-xs font-bold text-[#684b49] shadow-sm transition hover:-translate-y-0.5 hover:border-[#e68fb0] hover:bg-[#ffeef3] sm:px-3.5 sm:text-sm"
           >
             About
           </RouterLink>
           <a
             href="/blog.html"
-            class="inline-flex items-center gap-1.5 rounded-full border-2 border-[#8ec4a8] bg-[#e6f6ed]/95 px-3.5 py-1.5 text-xs font-bold text-[#2f5e48] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#d7f0e2] sm:text-sm"
+            class="inline-flex items-center gap-1 rounded-full border-2 border-[#8ec4a8] bg-[#e6f6ed]/95 px-2.5 py-1.5 text-xs font-bold text-[#2f5e48] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#d7f0e2] sm:gap-1.5 sm:px-3.5 sm:text-sm"
           >
             <span aria-hidden="true">✎</span>
             Blog
@@ -50,29 +50,29 @@ import SiteFooter from '../components/SiteFooter.vue'
       </header>
 
       <!-- Main Hero & Scrapbook Stage -->
-      <section class="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:px-8 lg:pb-24 lg:pt-12">
-        <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <section class="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-10 lg:px-8 lg:pb-24 lg:pt-12">
+        <div class="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
           <!-- Left column: Welcome Sign + Ice Cream Decoration -->
           <div class="relative flex flex-col items-center lg:col-span-5 lg:items-start">
             <img
               src="/assets/home/welcome-sign.png"
               alt="Welcome to our website!"
-              class="pointer-events-none w-full max-w-[340px] object-contain drop-shadow-md sm:max-w-[420px] lg:max-w-full"
+              class="pointer-events-none w-full max-w-[300px] object-contain drop-shadow-md sm:max-w-[400px] lg:max-w-full"
             />
             <img
               src="/assets/home/ice-cream.png"
               alt="Sweet pastel ice cream illustration"
-              class="pointer-events-none -mt-6 w-36 self-end object-contain drop-shadow-sm sm:w-44 lg:-mt-10 lg:mr-6 lg:w-48"
+              class="pointer-events-none -mt-3 mr-2 w-28 self-end object-contain drop-shadow-sm sm:-mt-6 sm:w-40 lg:-mt-10 lg:mr-6 lg:w-48"
             />
           </div>
 
           <!-- Right column: Action buttons + Scrapbook info panel + Clickable Gallery Sticky Note -->
           <div class="lg:col-span-7">
             <!-- Navigation buttons positioned ABOVE the short explanation panel -->
-            <div class="mb-5 flex flex-wrap items-center gap-3">
+            <div class="mb-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 lg:justify-start">
               <RouterLink
                 :to="{ name: 'about' }"
-                class="group inline-flex items-center gap-2 rounded-full border-2 border-[#d97c9f] bg-[#ffdbe7] px-5 py-2.5 text-sm font-extrabold text-[#5c3642] shadow-[3px_4px_0_rgba(185,78,118,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ffcce0] hover:shadow-[4px_6px_0_rgba(185,78,118,0.34)] sm:text-base"
+                class="group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#d97c9f] bg-[#ffdbe7] px-5 py-2.5 text-sm font-extrabold text-[#5c3642] shadow-[3px_4px_0_rgba(185,78,118,0.28)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ffcce0] hover:shadow-[4px_6px_0_rgba(185,78,118,0.34)] sm:w-auto sm:text-base"
               >
                 <span class="transition-transform group-hover:rotate-12" aria-hidden="true">🍨</span>
                 <span>more about us</span>
@@ -81,7 +81,7 @@ import SiteFooter from '../components/SiteFooter.vue'
 
               <a
                 href="/blog.html"
-                class="group inline-flex items-center gap-2 rounded-full border-2 border-[#7bb898] bg-[#e5f5ec] px-5 py-2.5 text-sm font-bold text-[#2d5944] shadow-[3px_4px_0_rgba(61,117,89,0.22)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#d5eedf] sm:text-base"
+                class="group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#7bb898] bg-[#e5f5ec] px-5 py-2.5 text-sm font-bold text-[#2d5944] shadow-[3px_4px_0_rgba(61,117,89,0.22)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#d5eedf] sm:w-auto sm:text-base"
               >
                 <span aria-hidden="true">📓</span>
                 <span>tulis blog sendiri</span>
@@ -90,9 +90,9 @@ import SiteFooter from '../components/SiteFooter.vue'
             </div>
 
             <!-- Side-by-side Explanation Panel + Gallery Sticky Note -->
-            <div class="grid items-center gap-6 sm:grid-cols-12">
+            <div class="grid items-center gap-6 md:grid-cols-12">
               <!-- Scrapbook Explanation Panel (text from Copies of information text.docx) -->
-              <article class="scrapbook-card rounded-2xl p-6 sm:col-span-7 sm:p-7 lg:col-span-7">
+              <article class="scrapbook-card rounded-2xl p-5 sm:p-7 md:col-span-7">
                 <span
                   class="scrapbook-tape -top-3 left-6 -rotate-3"
                   aria-hidden="true"
@@ -137,7 +137,7 @@ import SiteFooter from '../components/SiteFooter.vue'
               </article>
 
               <!-- Clickable Sticky Note to Gallery -->
-              <div class="flex flex-col items-center sm:col-span-5 lg:col-span-5">
+              <div class="flex flex-col items-center md:col-span-5">
                 <RouterLink
                   :to="{ name: 'gallery' }"
                   aria-label="Open our Gallery journal"

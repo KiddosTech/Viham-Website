@@ -69,7 +69,7 @@ onMounted(async () => {
       <p class="font-hand m-0 text-lg text-[#947775]">A few drawings that live in the book.</p>
     </div>
 
-    <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
+    <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 md:gap-4 lg:grid-cols-4">
       <button
         v-for="piece in allArtworks"
         :key="piece.id"

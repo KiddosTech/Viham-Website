@@ -104,20 +104,20 @@ const profiles: CreatorProfile[] = [
               rel="noopener noreferrer"
               class="group flex items-center justify-between gap-3 rounded-xl border border-[#ead4cd] bg-[#fffaf5] px-4 py-3 text-sm font-bold text-[#5c403e] transition duration-200 hover:-translate-y-0.5 hover:border-[#d97c9f] hover:bg-[#fff0f4]"
             >
-              <span class="flex items-center gap-2.5">
+              <span class="flex min-w-0 items-center gap-2.5">
                 <span
-                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-extrabold"
+                  class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold"
                   :class="link.platform === 'Instagram' ? 'bg-[#ffe0ea] text-[#a53860]' : 'bg-[#e3f3ea] text-[#285440]'"
                   aria-hidden="true"
                 >
                   {{ link.platform === 'Instagram' ? 'IG' : 'TT' }}
                 </span>
-                <span>
+                <span class="min-w-0">
                   <span class="block text-xs font-medium text-[#8b6b68]">{{ link.platform }}</span>
-                  <span class="block">{{ link.handle }}</span>
+                  <span class="block break-all sm:break-normal">{{ link.handle }}</span>
                 </span>
               </span>
-              <span class="text-[#b94e76] transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+              <span class="shrink-0 text-[#b94e76] transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
             </a>
           </li>
         </ul>

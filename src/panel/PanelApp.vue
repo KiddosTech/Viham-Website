@@ -404,8 +404,8 @@ function formatDate(iso: string): string {
 
   <!-- Login Screen -->
   <div v-else-if="!isAuthenticated" class="paper-grid flex min-h-screen flex-col">
-    <main class="mx-auto flex w-full max-w-md flex-1 items-center justify-center px-4 py-12">
-      <section class="scrapbook-card relative w-full rounded-3xl p-7 sm:p-8">
+    <main class="mx-auto flex w-full max-w-md flex-1 items-center justify-center px-3 py-8 sm:px-4 sm:py-12">
+      <section class="scrapbook-card relative w-full rounded-3xl p-5 sm:p-8">
         <span class="scrapbook-tape -top-3 left-1/2 -translate-x-1/2 -rotate-1" aria-hidden="true"></span>
 
         <div class="mb-6 text-center">
@@ -444,7 +444,7 @@ function formatDate(iso: string): string {
               type="text"
               autocomplete="username"
               placeholder="admin"
-              class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-sm text-[#5c403e] focus:border-[#e68fb0] focus:outline-none"
+              class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-base text-[#5c403e] focus:border-[#e68fb0] focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -459,7 +459,7 @@ function formatDate(iso: string): string {
                 :type="showPassword ? 'text' : 'password'"
                 autocomplete="current-password"
                 placeholder="Masukkan password"
-                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 pr-20 text-sm text-[#5c403e] focus:border-[#e68fb0] focus:outline-none"
+                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 pr-20 text-base text-[#5c403e] focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               />
               <button
                 type="button"
@@ -500,22 +500,31 @@ function formatDate(iso: string): string {
   <div v-else class="paper-grid flex min-h-screen flex-col">
     <!-- Top Header -->
     <header class="sticky top-0 z-20 border-b border-[#ecd0c8] bg-[#fffaf5]/95 backdrop-blur-sm">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#f0b2c8] bg-[#ffe3ec] text-lg">
-            🍨
-          </span>
-          <div>
-            <h1 class="text-base font-extrabold leading-tight text-[#5c403e] sm:text-lg">
-              Panel Kontrol Aviham
-            </h1>
-            <p class="text-[11px] font-semibold text-[#8c6b67]">Port 3009 · Login: {{ currentUser || 'admin' }}</p>
+      <div class="mx-auto flex max-w-6xl flex-col gap-2.5 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3">
+        <div class="flex items-center justify-between gap-2.5 sm:justify-start">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#f0b2c8] bg-[#ffe3ec] text-lg">
+              🍨
+            </span>
+            <div class="min-w-0">
+              <h1 class="truncate text-base font-extrabold leading-tight text-[#5c403e] sm:text-lg">
+                Panel Kontrol Aviham
+              </h1>
+              <p class="truncate text-[11px] font-semibold text-[#8c6b67]">Port 3009 · Login: {{ currentUser || 'admin' }}</p>
+            </div>
           </div>
+          <span
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold sm:hidden"
+            :class="serverOnline ? 'border-[#a7d4ba] bg-[#e3f3ea] text-[#2f5e48]' : 'border-[#ecd29b] bg-[#fff3d6] text-[#8a5628]'"
+          >
+            <span class="h-2 w-2 rounded-full" :class="serverOnline ? 'bg-[#3b8c66]' : 'bg-[#c98b2c]'"></span>
+            {{ serverOnline ? 'Terhubung' : 'Offline' }}
+          </span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
           <span
-            class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold"
+            class="hidden items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold sm:inline-flex"
             :class="serverOnline ? 'border-[#a7d4ba] bg-[#e3f3ea] text-[#2f5e48]' : 'border-[#ecd29b] bg-[#fff3d6] text-[#8a5628]'"
           >
             <span class="h-2 w-2 rounded-full" :class="serverOnline ? 'bg-[#3b8c66]' : 'bg-[#c98b2c]'"></span>
@@ -525,13 +534,13 @@ function formatDate(iso: string): string {
             :href="mainSiteOrigin"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-full border border-[#d97c9f] bg-[#ffdbe7] px-3.5 py-1.5 text-xs font-extrabold text-[#5c3642] transition hover:bg-[#ffcce0]"
+            class="rounded-full border border-[#d97c9f] bg-[#ffdbe7] px-3 py-1.5 text-xs font-extrabold text-[#5c3642] transition hover:bg-[#ffcce0] sm:px-3.5"
           >
             Buka Website (3008) ↗
           </a>
           <button
             type="button"
-            class="rounded-full border border-[#e3c3ba] bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#7a5b58] transition hover:border-[#e68fb0] hover:bg-[#ffeef3] hover:text-[#9c3f63]"
+            class="rounded-full border border-[#e3c3ba] bg-white px-3 py-1.5 text-xs font-extrabold text-[#7a5b58] transition hover:border-[#e68fb0] hover:bg-[#ffeef3] hover:text-[#9c3f63] sm:px-3.5"
             @click="handleLogout"
           >
             Logout
@@ -540,26 +549,26 @@ function formatDate(iso: string): string {
       </div>
     </header>
 
-    <main class="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 sm:px-6">
+    <main class="mx-auto w-full max-w-6xl flex-1 px-3 pb-14 pt-5 sm:px-6 sm:pb-16 sm:pt-8">
       <!-- Quick stats & site links -->
-      <section class="mb-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-2xl border-2 border-[#f0b2c8] bg-[#fffdf9] p-4 shadow-sm">
-          <p class="text-xs font-bold text-[#9c3f63]">Artikel Blog Publik</p>
-          <p class="mt-1 text-3xl font-extrabold text-[#5c403e]">{{ blogPosts.length }}</p>
+      <section class="mb-6 grid grid-cols-2 gap-3 sm:mb-7 sm:gap-4 lg:grid-cols-4">
+        <div class="rounded-2xl border-2 border-[#f0b2c8] bg-[#fffdf9] p-3.5 shadow-sm sm:p-4">
+          <p class="text-[11px] font-bold text-[#9c3f63] sm:text-xs">Artikel Blog Publik</p>
+          <p class="mt-1 text-2xl font-extrabold text-[#5c403e] sm:text-3xl">{{ blogPosts.length }}</p>
         </div>
-        <div class="rounded-2xl border-2 border-[#a7d4ba] bg-[#fffdf9] p-4 shadow-sm">
-          <p class="text-xs font-bold text-[#2f5e48]">Upload Gallery Publik</p>
-          <p class="mt-1 text-3xl font-extrabold text-[#5c403e]">{{ galleryItems.length }}</p>
+        <div class="rounded-2xl border-2 border-[#a7d4ba] bg-[#fffdf9] p-3.5 shadow-sm sm:p-4">
+          <p class="text-[11px] font-bold text-[#2f5e48] sm:text-xs">Upload Gallery Publik</p>
+          <p class="mt-1 text-2xl font-extrabold text-[#5c403e] sm:text-3xl">{{ galleryItems.length }}</p>
         </div>
-        <div class="rounded-2xl border-2 border-[#ecd29b] bg-[#fffdf9] p-4 shadow-sm">
-          <p class="text-xs font-bold text-[#8a5628]">Status SFX / Suara</p>
-          <p class="mt-1 text-2xl font-extrabold text-[#5c403e]">
+        <div class="rounded-2xl border-2 border-[#ecd29b] bg-[#fffdf9] p-3.5 shadow-sm sm:p-4">
+          <p class="text-[11px] font-bold text-[#8a5628] sm:text-xs">Status SFX / Suara</p>
+          <p class="mt-1 text-lg font-extrabold text-[#5c403e] sm:text-2xl">
             {{ settings.soundEnabled ? 'Aktif ♪' : 'Nonaktif ×' }}
           </p>
         </div>
-        <div class="rounded-2xl border-2 border-[#e3c3ba] bg-[#fffdf9] p-4 shadow-sm">
-          <p class="text-xs font-bold text-[#7a5b58]">Tautan Cepat (3008)</p>
-          <div class="mt-2 flex flex-wrap gap-1.5 text-xs font-bold">
+        <div class="rounded-2xl border-2 border-[#e3c3ba] bg-[#fffdf9] p-3.5 shadow-sm sm:p-4">
+          <p class="text-[11px] font-bold text-[#7a5b58] sm:text-xs">Tautan Cepat (3008)</p>
+          <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] font-bold sm:text-xs">
             <a :href="`${mainSiteOrigin}/`" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#ffeef3] px-2.5 py-0.5 text-[#9c3f63] hover:underline">Home</a>
             <a :href="`${mainSiteOrigin}/gallery`" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#e3f3ea] px-2.5 py-0.5 text-[#2f5e48] hover:underline">Gallery</a>
             <a :href="`${mainSiteOrigin}/about`" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#fff3d6] px-2.5 py-0.5 text-[#8a5628] hover:underline">About</a>
@@ -577,10 +586,10 @@ function formatDate(iso: string): string {
       </div>
 
       <!-- Tab Switcher -->
-      <div class="mb-6 flex flex-wrap gap-2">
+      <div class="mb-5 flex flex-wrap gap-2 sm:mb-6">
         <button
           type="button"
-          class="rounded-full border-2 px-5 py-2 text-sm font-extrabold transition"
+          class="rounded-full border-2 px-3.5 py-2 text-xs font-extrabold transition sm:px-5 sm:text-sm"
           :class="activeTab === 'upload' ? 'border-[#d97c9f] bg-[#ffdbe7] text-[#5c3642]' : 'border-[#e5c9c0] bg-[#fffdf9] text-[#7a5b58] hover:border-[#e68fb0]'"
           @click="activeTab = 'upload'"
         >
@@ -588,7 +597,7 @@ function formatDate(iso: string): string {
         </button>
         <button
           type="button"
-          class="rounded-full border-2 px-5 py-2 text-sm font-extrabold transition"
+          class="rounded-full border-2 px-3.5 py-2 text-xs font-extrabold transition sm:px-5 sm:text-sm"
           :class="activeTab === 'settings' ? 'border-[#7bb898] bg-[#e5f5ec] text-[#2d5944]' : 'border-[#e5c9c0] bg-[#fffdf9] text-[#7a5b58] hover:border-[#7bb898]'"
           @click="activeTab = 'settings'"
         >
@@ -596,7 +605,7 @@ function formatDate(iso: string): string {
         </button>
         <button
           type="button"
-          class="rounded-full border-2 px-5 py-2 text-sm font-extrabold transition"
+          class="rounded-full border-2 px-3.5 py-2 text-xs font-extrabold transition sm:px-5 sm:text-sm"
           :class="activeTab === 'manage' ? 'border-[#d9b06c] bg-[#fff3d6] text-[#7d5019]' : 'border-[#e5c9c0] bg-[#fffdf9] text-[#7a5b58] hover:border-[#d9b06c]'"
           @click="activeTab = 'manage'"
         >
@@ -605,7 +614,7 @@ function formatDate(iso: string): string {
       </div>
 
       <!-- TAB 1: UPLOAD GAMBAR -->
-      <section v-if="activeTab === 'upload'" class="scrapbook-card rounded-3xl p-6 sm:p-8">
+      <section v-if="activeTab === 'upload'" class="scrapbook-card rounded-3xl p-4 sm:p-8">
         <span class="scrapbook-tape -top-3 left-8 -rotate-2" aria-hidden="true"></span>
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -644,7 +653,7 @@ function formatDate(iso: string): string {
                 type="text"
                 maxlength="140"
                 placeholder="Contoh: Ilustrasi baru Avicha & Ilham"
-                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-sm text-[#5c403e] focus:border-[#e68fb0] focus:outline-none"
+                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-base text-[#5c403e] focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -667,7 +676,7 @@ function formatDate(iso: string): string {
                 v-model="customMaker"
                 type="text"
                 placeholder="Nama pembuat / penulis"
-                class="mt-2.5 w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2 text-sm focus:border-[#e68fb0] focus:outline-none"
+                class="mt-2.5 w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2 text-base focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -678,7 +687,7 @@ function formatDate(iso: string): string {
               <select
                 id="panel-mood"
                 v-model="uploadMood"
-                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-sm focus:border-[#e68fb0] focus:outline-none"
+                class="w-full rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-base focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               >
                 <option value="">Tanpa tag</option>
                 <option v-for="item in MOOD_OPTIONS" :key="item.label" :value="item.label">
@@ -697,7 +706,7 @@ function formatDate(iso: string): string {
                 v-model="uploadBlogContent"
                 rows="4"
                 placeholder="Tulis isi postingan blog..."
-                class="w-full resize-y rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-sm focus:border-[#e68fb0] focus:outline-none"
+                class="w-full resize-y rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-base focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               />
               <textarea
                 v-else
@@ -705,7 +714,7 @@ function formatDate(iso: string): string {
                 v-model="uploadCaption"
                 rows="3"
                 placeholder="Cerita singkat tentang gambar ini..."
-                class="w-full resize-y rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-sm focus:border-[#e68fb0] focus:outline-none"
+                class="w-full resize-y rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3.5 py-2.5 text-base focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -750,8 +759,8 @@ function formatDate(iso: string): string {
       </section>
 
       <!-- TAB 2: KONTROL WEBSITE -->
-      <section v-if="activeTab === 'settings'" class="grid gap-6 md:grid-cols-2">
-        <div class="scrapbook-card rounded-3xl p-6">
+      <section v-if="activeTab === 'settings'" class="grid gap-5 md:grid-cols-2 md:gap-6">
+        <div class="scrapbook-card rounded-3xl p-5 sm:p-6">
           <h2 class="text-xl font-extrabold text-[#5c403e]">Kontrol SFX &amp; Tampilan</h2>
           <p class="mt-1 text-sm text-[#7a5b58]">Pengaturan otomatis tersimpan untuk Website utama.</p>
 
@@ -790,18 +799,18 @@ function formatDate(iso: string): string {
             <label for="site-announcement" class="mb-1.5 block text-sm font-bold text-[#5c403e]">
               Catatan Pengumuman Singkat
             </label>
-            <div class="flex gap-2">
+            <div class="flex flex-col gap-2 sm:flex-row">
               <input
                 id="site-announcement"
                 v-model="settings.announcement"
                 type="text"
                 maxlength="220"
                 placeholder="Contoh: Update gallery baru minggu ini!"
-                class="flex-1 rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3 py-2 text-sm focus:border-[#e68fb0] focus:outline-none"
+                class="min-w-0 flex-1 rounded-xl border-2 border-[#ebd0c7] bg-[#fffaf5] px-3 py-2 text-base focus:border-[#e68fb0] focus:outline-none sm:text-sm"
               />
               <button
                 type="button"
-                class="rounded-xl border-2 border-[#7bb898] bg-[#e5f5ec] px-4 py-2 text-xs font-extrabold text-[#2f5e48]"
+                class="shrink-0 rounded-xl border-2 border-[#7bb898] bg-[#e5f5ec] px-4 py-2 text-xs font-extrabold text-[#2f5e48]"
                 @click="saveAnnouncement"
               >
                 Simpan
@@ -810,7 +819,7 @@ function formatDate(iso: string): string {
           </div>
         </div>
 
-        <div class="scrapbook-card rounded-3xl p-6">
+        <div class="scrapbook-card rounded-3xl p-5 sm:p-6">
           <h2 class="text-xl font-extrabold text-[#5c403e]">Akun Admin &amp; Backup</h2>
           <p class="mt-1 text-sm text-[#7a5b58]">
             Kamu sedang login sebagai <strong>{{ currentUser || 'admin' }}</strong>.
@@ -850,8 +859,8 @@ function formatDate(iso: string): string {
       </section>
 
       <!-- TAB 3: KELOLA KONTEN -->
-      <section v-if="activeTab === 'manage'" class="grid gap-6 lg:grid-cols-2">
-        <div class="scrapbook-card rounded-3xl p-6">
+      <section v-if="activeTab === 'manage'" class="grid gap-5 lg:grid-cols-2 lg:gap-6">
+        <div class="scrapbook-card rounded-3xl p-4 sm:p-6">
           <div class="mb-4 flex items-center justify-between">
             <h2 class="text-xl font-extrabold text-[#5c403e]">Postingan Blog ({{ blogPosts.length }})</h2>
             <button type="button" class="text-xs font-bold text-[#b94e76] hover:underline" @click="refreshAll">
@@ -883,7 +892,7 @@ function formatDate(iso: string): string {
           </ul>
         </div>
 
-        <div class="scrapbook-card rounded-3xl p-6">
+        <div class="scrapbook-card rounded-3xl p-4 sm:p-6">
           <div class="mb-4 flex items-center justify-between">
             <h2 class="text-xl font-extrabold text-[#5c403e]">Upload Gallery ({{ galleryItems.length }})</h2>
             <button type="button" class="text-xs font-bold text-[#2f5e48] hover:underline" @click="refreshAll">
