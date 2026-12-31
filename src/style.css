@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Gochi+Hand&display=swap');
+@import "tailwindcss";
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #5c403e;
+  background: #fffaf5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --cream: #fffaf5;
+  --vanilla: #fff4e0;
+  --strawberry: #f3a2bf;
+  --strawberry-soft: #ffe3ec;
+  --strawberry-bg: #fff0f2;
+  --berry: #b94e76;
+  --mint: #e3f3ea;
+  --mint-ink: #356651;
+  --caramel: #f6e0c5;
+  --caramel-ink: #8a5628;
+  --cocoa: #5c403e;
+  --cocoa-soft: #7f615e;
+  --line: #dec1b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--cream);
+  color: var(--cocoa);
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+::selection {
+  color: #fff;
+  background: #d36a91;
+}
+
+.font-hand {
+  font-family: 'Gochi Hand', cursive;
+}
+
+/* Soft scrapbook paper dot grid */
+.paper-grid {
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(217, 155, 173, 0.32) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+/* Soft ruled journal card */
+.scrapbook-card {
+  position: relative;
+  background-color: #fffdf8;
+  border: 2.5px solid #f0b2c8;
+  box-shadow: 6px 8px 0 rgba(163, 102, 118, 0.16);
+}
+
+.scrapbook-tape {
+  position: absolute;
+  height: 22px;
+  width: 82px;
+  background: rgba(255, 224, 178, 0.78);
+  border: 1px dashed rgba(181, 130, 82, 0.45);
+  box-shadow: 0 2px 4px rgba(102, 66, 52, 0.08);
+  pointer-events: none;
+}
+
+/* Gallery & Journal */
+.journal-cover-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 5px solid #f5a9c3;
+  background: #d5b39a;
+  box-shadow: 0 12px 0 rgba(117, 73, 63, 0.12);
+}
+
+.open-spread img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 5px solid #f3a2bf;
+  background: #fff9f2;
+  box-shadow: 0 12px 0 rgba(117, 73, 63, 0.12);
+}
+
+@media (max-width: 767px) {
+  .journal-cover-stage {
+    border-width: 3px;
+  }
+
+  .open-spread img {
+    border-width: 3px;
+  }
+
+  .gallery-mobile-bg {
+    background-color: #fff2f2;
+    background-image: url('/assets/gallery/table-background-mobile.png');
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: repeat-y;
+  }
+}
+
+/* Loose artwork archive */
+.artwork-card {
+  min-width: 0;
+  padding: 8px 8px 0;
+  border: 1.5px solid #e0c5bc;
+  background: #fffdf9;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.artwork-card:nth-child(3n + 2) {
+  transform: rotate(1deg);
+}
+
+.artwork-card:nth-child(3n) {
+  transform: rotate(-1deg);
+}
+
+.artwork-card:hover,
+.artwork-card:focus-visible {
+  position: relative;
+  z-index: 1;
+  transform: translateY(-5px) rotate(0deg);
+  box-shadow: 0 10px 20px rgba(81, 56, 50, 0.15);
+}
+
+/* Footer */
+.footer {
+  padding: 28px 5.5vw 22px;
+  background: #5c403e;
+  color: #fff8f3;
+  text-align: center;
+}
+
+.footer-name {
+  display: inline-block;
+  font-size: clamp(72px, 16vw, 210px);
+  line-height: 0.8;
+  letter-spacing: -0.1em;
+  font-weight: 800;
+}
+
+.footer-name span {
+  display: inline-block;
+  padding-left: 0.08em;
+  color: #f5b1c7;
+  font-size: 0.24em;
+  vertical-align: top;
+  letter-spacing: 0;
+}
+
+.footer > p {
+  margin: 10px 0 20px;
+  font-family: 'Gochi Hand', cursive;
+  font-size: 19px;
+  color: #f9d8e0;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255, 248, 243, 0.24);
+  padding-top: 14px;
+  font-size: 12px;
+}
+
+.tech-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tech-icons svg {
+  width: 17px;
+  height: 17px;
+  fill: #f6d7df;
+}
+
+/* Lightbox */
+.art-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(41, 30, 30, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.art-close {
+  z-index: 1;
+  position: fixed;
+  top: 15px;
+  right: 21px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.art-lightbox {
+  max-width: min(780px, 88vw);
+  max-height: 88vh;
+  margin: 0;
+  padding: 12px 12px 0;
+  background: #fffaf4;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+.art-lightbox img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(88vh - 70px);
+  object-fit: contain;
+  margin: 0 auto;
+  background: #fff0ee;
+}
+
+.art-lightbox figcaption {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 4px;
+  font-size: 13px;
+}
+
+.art-lightbox figcaption span {
+  color: #927775;
+}
+
+/* Transitions */
+.page-turn-enter-active,
+.page-turn-leave-active {
+  transition: opacity 0.2s ease, transform 0.32s ease;
+  transform-origin: 50% 50%;
+}
+
+.page-turn-enter-from {
+  opacity: 0.25;
+  transform: perspective(1000px) rotateY(-6deg) translateX(10px);
+}
+
+.page-turn-leave-to {
+  opacity: 0.25;
+  transform: perspective(1000px) rotateY(6deg) translateX(-10px);
+}
+
+.letter-flip-enter-active,
+.letter-flip-leave-active {
+  transition: opacity 0.14s ease, transform 0.2s ease;
+}
+
+.letter-flip-enter-from {
+  opacity: 0;
+  transform: rotateY(-85deg) scale(0.94);
+}
+
+.letter-flip-leave-to {
+  opacity: 0;
+  transform: rotateY(85deg) scale(0.94);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b94e76;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

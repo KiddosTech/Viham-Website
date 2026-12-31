@@ -1,0 +1,30 @@
+{
+  "name": "viham-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3008",
+    "dev:panel": "vite --config vite.panel.config.ts --host 0.0.0.0 --port 3009",
+    "build": "vue-tsc -b && vite build && vite build --config vite.panel.config.ts",
+    "build:web": "vue-tsc -b && vite build",
+    "build:panel": "vite build --config vite.panel.config.ts",
+    "preview": "vite preview --host 0.0.0.0 --port 3008",
+    "preview:panel": "vite preview --config vite.panel.config.ts --host 0.0.0.0 --port 3009",
+    "start": "bun run server/index.ts"
+  },
+  "dependencies": {
+    "simple-icons": "^15.15.0",
+    "vue": "^3.5.13",
+    "vue-router": "^5.7.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "tailwindcss": "^4.1.11",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "vue-tsc": "^2.2.0"
+  }
+}

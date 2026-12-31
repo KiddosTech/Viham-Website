@@ -1,0 +1,10 @@
+[
+  {
+    "id": "sample-welcome",
+    "title": "Halo! Selamat datang di buku blog Aviham",
+    "author": "Avicha Putri Kanaya",
+    "mood": "Strawberry",
+    "content": "Ini adalah postingan contoh publik dari server Aviham. Kamu bisa menulis cerita baru, melampirkan gambar, memilih mood ice cream favoritmu, dan langsung membagikannya agar bisa dilihat oleh semua pengunjung.",
+    "createdAt": "2026-12-30T10:00:00.000Z"
+  }
+]
